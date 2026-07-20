@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme + Progression</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+  :root{
+    --bg:#0e0e10; --panel:#17171a; --panel-2:#1f1f23; --line:#2a2a2f;
+    --accent:#d9ff3f; --text:#ededf0; --text-dim:#8a8a92; --done:#4caf6e; --warn:#ffb84c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding:20px 14px 60px;}
+  .header{text-align:center;margin-bottom:22px;}
+  .eyebrow{font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;font-weight:600;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:1px;line-height:1;margin-top:6px;}
+  .sub{font-size:13px;color:var(--text-dim);margin-top:6px;}
+  .tabs{max-width:480px;margin:22px auto 0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+  .tab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;cursor:pointer;font-size:11px;font-weight:600;color:var(--text-dim);user-select:none;}
+  .tab.active{background:var(--accent);color:#0e0e10;border-color:var(--accent);}
+  .day-panel{max-width:480px;margin:16px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px 10px;}
+  .day-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:var(--accent);margin-bottom:2px;}
+  .day-sub{font-size:12px;color:var(--text-dim);margin-bottom:14px;}
+  .exercise{padding:14px 4px;border-top:1px solid var(--line);}
+  .exercise:first-of-type{border-top:none;}
+  .ex-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+  .ex-name{font-size:14.5px;font-weight:600;}
+  .ex-name.complete{color:var(--done);}
+  .ex-reps{font-size:12px;color:var(--text-dim);white-space:nowrap;margin-left:8px;}
+  .weight-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .weight-row label{font-size:12px;color:var(--text-dim);}
+  .weight-input{
+    width:70px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;
+    color:var(--text);font-size:14px;font-weight:600;padding:6px 8px;text-align:center;
+  }
+  .last-session{font-size:11px;color:var(--text-dim);}
+  .sets-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .set-pill{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--text-dim);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;}
+  .set-pill.checked{background:var(--done);border-color:var(--done);color:#0e0e10;}
+  .badge{
+    margin-top:10px;background:rgba(217,255,63,0.1);border:1px solid var(--accent);
+    border-radius:10px;padding:8px 10px;font-size:12px;color:var(--accent);font-weight:600;
+    display:none;
+  }
+  .badge.show{display:block;}
+  .view-toggle{max-width:480px;margin:14px auto 0;display:flex;gap:8px;}
+  .view-btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text-dim);font-size:12px;font-weight:600;cursor:pointer;}
+  .view-btn.active{background:var(--panel-2);color:var(--accent);border-color:var(--accent);}
+  .cal-panel{max-width:480px;margin:16px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:none;}
+  .cal-panel.show{display:block;}
+  .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .cal-nav button{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;}
+  .cal-month{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--accent);}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .cal-dow{text-align:center;font-size:10px;color:var(--text-dim);padding:4px 0;font-weight:600;}
+  .cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:12px;color:var(--text-dim);cursor:default;position:relative;}
+  .cal-day.trained{background:rgba(76,175,110,0.15);color:var(--text);cursor:pointer;font-weight:600;}
+  .cal-day.trained::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--done);margin-top:2px;}
+  .cal-day.selected{border:2px solid var(--accent);}
+  .cal-day.today{color:var(--accent);}
+  .cal-detail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;}
+  .cal-detail-date{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;}
+  .cal-detail-item{font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;}
+  .cal-detail-item:last-child{border-bottom:none;}
+  .cal-detail-item .w{color:var(--done);font-weight:700;}
+  .cal-empty{font-size:12px;color:var(--text-dim);text-align:center;padding:10px;}
+  .actions{max-width:480px;margin:20px auto 0;display:flex;gap:10px;}
+  .btn{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;}
+  .btn.danger{border-color:#4a2020;color:#ff8080;}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel-2);border:1px solid var(--line);color:var(--text);padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:all .25s ease;pointer-events:none;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Option 1 — tout intégré</div>
+  <h1>SUIVI + PROGRESSION</h1>
+  <div class="sub">Entre ton poids, coche tes séries, l'appli te dit quand augmenter</div>
+  <div id="saveStatus" style="font-size:11px;margin-top:6px;color:var(--text-dim);"></div>
+</div>
+
+<div class="view-toggle">
+  <button class="view-btn active" id="viewSeance">Séance</button>
+  <button class="view-btn" id="viewCal">📅 Calendrier</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="day-panel" id="dayPanel"></div>
+
+<div class="cal-panel" id="calPanel">
+  <div class="cal-nav">
+    <button id="calPrev">‹</button>
+    <span class="cal-month" id="calMonth"></span>
+    <button id="calNext">›</button>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-detail" id="calDetail"></div>
+</div>
+
+<div class="actions">
+  <button class="btn" id="resetDayBtn">Réinitialiser ce jour</button>
+  <button class="btn danger" id="resetAllBtn">Réinitialiser tout</button>
+</div>
+
+<div class="actions" style="margin-top:10px;">
+  <button class="btn" id="exportBtn">📋 Copier ma sauvegarde</button>
+  <button class="btn" id="importBtn">📥 Restaurer une sauvegarde</button>
+</div>
+<div style="max-width:480px;margin:8px auto 0;">
+  <textarea id="importArea" placeholder="Colle ici ta sauvegarde puis appuie sur Restaurer" style="display:none;width:100%;height:80px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:12px;padding:10px;"></textarea>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DAYS = [
+  { id:'push', label:'J1', title:'Push', sub:'Haut des pecs / épaules / triceps', type:'upper', exercises:[
+    { name:'Développé incliné haltères', sets:3, reps:'8-10', topRep:10 },
+    { name:'Développé militaire haltères', sets:3, reps:'10', topRep:10 },
+    { name:'Élévations latérales', sets:3, reps:'12', topRep:12 },
+    { name:'Extension triceps poulie', sets:2, reps:'12', topRep:12 },
+    { name:'Relevé de jambes suspendu', sets:2, reps:'12', topRep:12 },
+  ]},
+  { id:'pull', label:'J2', title:'Pull', sub:'Dos / biceps / trapèzes', type:'upper', exercises:[
+    { name:'Tractions ou tirage vertical', sets:3, reps:'8-10', topRep:10 },
+    { name:'Rowing barre', sets:3, reps:'10', topRep:10 },
+    { name:'Face pull', sets:2, reps:'15', topRep:15 },
+    { name:'Curl barre', sets:2, reps:'12', topRep:12 },
+    { name:'Shrugs haltères', sets:2, reps:'15', topRep:15 },
+    { name:'Rotation buste poulie', sets:2, reps:'12/côté', topRep:12 },
+  ]},
+  { id:'legs', label:'J3', title:'Legs', sub:'Jambes complètes', type:'lower', exercises:[
+    { name:'Squat', sets:3, reps:'8-10', topRep:10 },
+    { name:'Presse à cuisses', sets:2, reps:'12', topRep:12 },
+    { name:'Extension fessiers (machine ou au sol)', sets:2, reps:'12/jambe', topRep:12 },
+    { name:'Fentes', sets:2, reps:'10/jambe', topRep:10 },
+    { name:'Mollets debout', sets:3, reps:'15', topRep:15 },
+    { name:'Gainage latéral', sets:2, reps:'30sec/côté', topRep:null },
+  ]},
+  { id:'upper', label:'J4', title:'Upper', sub:'Haut du corps (accent haut des pecs)', type:'upper', exercises:[
+    { name:'Développé incliné barre', sets:3, reps:'10', topRep:10 },
+    { name:'Tirage vertical prise serrée', sets:3, reps:'10', topRep:10 },
+    { name:'Élévations latérales', sets:2, reps:'15', topRep:15 },
+    { name:'Curl marteau', sets:2, reps:'12', topRep:12 },
+    { name:'Crunch machine', sets:2, reps:'15', topRep:null },
+  ]},
+  { id:'lower', label:'J5', title:'Lower + abdos', sub:'Bas du corps & gainage', type:'lower', exercises:[
+    { name:'Soulevé de terre (léger)', sets:3, reps:'8', topRep:8 },
+    { name:'Leg curl', sets:2, reps:'12', topRep:12 },
+    { name:'Crunch machine', sets:3, reps:'15', topRep:null },
+    { name:'Crunch poulie haute', sets:2, reps:'15', topRep:null },
+  ]},
+];
+
+const STORAGE_KEY = 'workout-progression-v1';
+let state = {};
+let activeDay = DAYS[0].id;
+
+async function loadState(){
+  state = {};
+  let candidates = [];
+  // lit le stockage artefact
+  try{
+    if(hasArtifactStorage()){
+      const res = await window.storage.get(STORAGE_KEY);
+      if(res && res.value) candidates.push(res.value);
+    }
+  }catch(e){ /* clé inexistante au premier lancement : normal */ }
+  // lit le stockage local du navigateur
+  if(hasLocalStorage()){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw) candidates.push(raw);
+    }catch(e){}
+  }
+  // garde la version la plus récente (gère l'ancien format sans horodatage)
+  let best = null;
+  candidates.forEach(raw => {
+    try{
+      const parsed = JSON.parse(raw);
+      const norm = (parsed && parsed.state) ? parsed : { savedAt: 0, state: parsed || {} };
+      if(!best || norm.savedAt > best.savedAt) best = norm;
+    }catch(e){}
+  });
+  if(best) state = best.state || {};
+  DAYS.forEach(d => {
+    if(!state[d.id]) state[d.id] = {};
+    d.exercises.forEach((ex,i) => {
+      if(!state[d.id][i]) state[d.id][i] = { setsDone: new Array(ex.sets).fill(false), weight: '', history: [] };
+    });
+  });
+}
+
+// --- Sauvegarde double : on écrit TOUJOURS dans les deux stockages, on lit le plus récent ---
+function hasArtifactStorage(){
+  return typeof window.storage !== 'undefined' && window.storage && typeof window.storage.set === 'function';
+}
+function hasLocalStorage(){
+  try{
+    const k = '__test__';
+    localStorage.setItem(k, '1');
+    localStorage.removeItem(k);
+    return true;
+  }catch(e){ return false; }
+}
+let saveTimer = null;
+let savePending = false;
+
+function setSaveStatus(txt, ok){
+  const el = document.getElementById('saveStatus');
+  if(!el) return;
+  el.textContent = txt;
+  el.style.color = ok ? 'var(--done)' : '#ff8080';
+}
+
+async function doSave(attempt = 1){
+  const payload = JSON.stringify({ savedAt: Date.now(), state: state });
+  let okLocal = false, okArtifact = false;
+  // 1. stockage local du navigateur (synchrone, quasi infaillible)
+  if(hasLocalStorage()){
+    try{ localStorage.setItem(STORAGE_KEY, payload); okLocal = true; }catch(e){}
+  }
+  // 2. stockage artefact (persiste côté Claude)
+  if(hasArtifactStorage()){
+    try{ await window.storage.set(STORAGE_KEY, payload); okArtifact = true; }
+    catch(e){
+      if(attempt < 3){ setTimeout(() => doSave(attempt + 1), 1000 * attempt); }
+    }
+  }
+  if(okLocal || okArtifact){
+    savePending = false;
+    setSaveStatus('Sauvegardé ✓', true);
+  }else{
+    setSaveStatus('Sauvegarde échouée ✕', false);
+    showToast('Sauvegarde impossible dans cet environnement');
+  }
+}
+
+async function saveState(){
+  savePending = true;
+  setSaveStatus('Sauvegarde…', true);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => doSave(), 300);
+}
+
+// filets de sécurité : sauvegarde immédiate si l'utilisateur quitte la page
+function flushSave(){
+  if(savePending){
+    clearTimeout(saveTimer);
+    // écriture synchrone directe en localStorage (la seule fiable au moment de quitter)
+    if(hasLocalStorage()){
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), state: state })); savePending = false; }catch(e){}
+    }
+    doSave();
+  }
+}
+window.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') flushSave(); });
+window.addEventListener('pagehide', flushSave);
+window.addEventListener('beforeunload', flushSave);
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+function renderTabs(){
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  DAYS.forEach(day => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (day.id === activeDay ? ' active' : '');
+    el.textContent = day.label;
+    el.onclick = () => { activeDay = day.id; render(); };
+    tabs.appendChild(el);
+  });
+}
+
+function checkProgressionReady(ex, exState){
+  if(ex.topRep === null) return false;
+  const hist = exState.history;
+  if(hist.length < 2) return false;
+  const last2 = hist.slice(-2);
+  const w = last2[0].weight;
+  return last2.every(h => h.weight === w && h.allTop) && w !== '';
+}
+
+async function logSessionIfComplete(day, exIdx){
+  const ex = day.exercises[exIdx];
+  const exState = state[day.id][exIdx];
+  const allDone = exState.setsDone.every(Boolean);
+  if(!allDone) return;
+  const today = new Date().toISOString().slice(0,10);
+  const hist = exState.history;
+  if(hist.length && hist[hist.length-1].date === today) {
+    hist[hist.length-1].weight = exState.weight;
+  } else {
+    hist.push({ date: today, weight: exState.weight, allTop: true });
+  }
+  await saveState();
+}
+
+function renderDay(){
+  const day = DAYS.find(d => d.id === activeDay);
+  const panel = document.getElementById('dayPanel');
+  panel.innerHTML = `
+    <div class="day-title">${day.title}</div>
+    <div class="day-sub">${day.sub}</div>
+    ${day.exercises.map((ex,i) => {
+      const exState = state[day.id][i];
+      const allDone = exState.setsDone.every(Boolean);
+      const lastHist = exState.history.length ? exState.history[exState.history.length-1] : null;
+      const ready = checkProgressionReady(ex, exState);
+      const increment = day.type === 'lower' ? '+5kg' : '+2.5kg';
+      return `
+        <div class="exercise">
+          <div class="ex-top">
+            <div class="ex-name ${allDone ? 'complete' : ''}">${ex.name}</div>
+            <div class="ex-reps">${ex.sets} x ${ex.reps}</div>
+          </div>
+          <div class="weight-row">
+            <label>Poids:</label>
+            <input class="weight-input" type="number" step="0.5" placeholder="kg" value="${exState.weight}" data-ex="${i}" />
+            ${lastHist ? `<span class="last-session">dernière fois: ${lastHist.weight || '?'}kg le ${lastHist.date}</span>` : ''}
+          </div>
+          <div class="sets-row">
+            ${exState.setsDone.map((checked,s) => `
+              <div class="set-pill ${checked ? 'checked' : ''}" data-ex="${i}" data-set="${s}">${s+1}</div>
+            `).join('')}
+          </div>
+          <div class="badge ${ready ? 'show' : ''}">Prêt(e) à augmenter le poids (${increment}) — 2 séances réussies au même poids !</div>
+        </div>`;
+    }).join('')}
+  `;
+  panel.querySelectorAll('.set-pill').forEach(pill => {
+    pill.addEventListener('click', async () => {
+      const exIdx = pill.dataset.ex, setIdx = pill.dataset.set;
+      state[day.id][exIdx].setsDone[setIdx] = !state[day.id][exIdx].setsDone[setIdx];
+      await saveState();
+      await logSessionIfComplete(day, exIdx);
+      render();
+    });
+  });
+  panel.querySelectorAll('.weight-input').forEach(input => {
+    input.addEventListener('change', async () => {
+      const exIdx = input.dataset.ex;
+      state[day.id][exIdx].weight = input.value;
+      await saveState();
+    });
+  });
+}
+
+// ---- Calendrier ----
+let calDate = new Date();
+let selectedDate = null;
+const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DOW_FR = ['L','M','M','J','V','S','D'];
+
+function historyByDate(){
+  const map = {};
+  DAYS.forEach(d => {
+    d.exercises.forEach((ex,i) => {
+      (state[d.id][i].history || []).forEach(h => {
+        if(!map[h.date]) map[h.date] = [];
+        map[h.date].push({ day: d.title, exercise: ex.name, weight: h.weight });
+      });
+    });
+  });
+  return map;
+}
+
+function renderCalendar(){
+  const hist = historyByDate();
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  document.getElementById('calMonth').textContent = MONTHS_FR[m] + ' ' + y;
+  const grid = document.getElementById('calGrid');
+  const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // lundi = 0
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const todayStr = new Date().toISOString().slice(0,10);
+  let html = DOW_FR.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0; i<firstDow; i++) html += '<div></div>';
+  for(let d=1; d<=daysInMonth; d++){
+    const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const trained = !!hist[dateStr];
+    const cls = ['cal-day', trained ? 'trained' : '', dateStr === selectedDate ? 'selected' : '', dateStr === todayStr ? 'today' : ''].join(' ');
+    html += `<div class="${cls}" data-date="${dateStr}">${d}</div>`;
+  }
+  grid.innerHTML = html;
+  grid.querySelectorAll('.cal-day.trained').forEach(el => {
+    el.addEventListener('click', () => {
+      selectedDate = el.dataset.date;
+      renderCalendar();
+    });
+  });
+  renderCalDetail(hist);
+}
+
+function renderCalDetail(hist){
+  const detail = document.getElementById('calDetail');
+  if(!selectedDate || !hist[selectedDate]){
+    const trainedCount = Object.keys(hist).length;
+    detail.innerHTML = `<div class="cal-empty">${trainedCount ? 'Touche un jour vert pour voir tes performances' : 'Aucune séance enregistrée pour l\u2019instant — les jours s\u2019afficheront en vert dès que tu valides tous les exercices d\u2019une séance'}</div>`;
+    return;
+  }
+  const [yy,mm,dd] = selectedDate.split('-');
+  detail.innerHTML = `
+    <div class="cal-detail-date">${dd}/${mm}/${yy} — ${hist[selectedDate][0].day}</div>
+    ${hist[selectedDate].map(e => `
+      <div class="cal-detail-item">
+        <span>${e.exercise}</span>
+        <span class="w">${e.weight ? e.weight + ' kg' : '—'}</span>
+      </div>
+    `).join('')}
+  `;
+}
+
+document.getElementById('calPrev').addEventListener('click', () => { calDate.setMonth(calDate.getMonth()-1); renderCalendar(); });
+document.getElementById('calNext').addEventListener('click', () => { calDate.setMonth(calDate.getMonth()+1); renderCalendar(); });
+
+function setView(view){
+  const seance = view === 'seance';
+  document.getElementById('viewSeance').classList.toggle('active', seance);
+  document.getElementById('viewCal').classList.toggle('active', !seance);
+  document.getElementById('tabs').style.display = seance ? 'grid' : 'none';
+  document.getElementById('dayPanel').style.display = seance ? 'block' : 'none';
+  document.getElementById('calPanel').classList.toggle('show', !seance);
+  if(!seance) renderCalendar();
+}
+document.getElementById('viewSeance').addEventListener('click', () => setView('seance'));
+document.getElementById('viewCal').addEventListener('click', () => setView('cal'));
+
+function render(){ renderTabs(); renderDay(); }
+
+document.getElementById('resetDayBtn').addEventListener('click', async () => {
+  const day = DAYS.find(d => d.id === activeDay);
+  day.exercises.forEach((ex,i) => { state[activeDay][i].setsDone = new Array(ex.sets).fill(false); });
+  await saveState(); render(); showToast('Jour réinitialisé (historique conservé)');
+});
+
+document.getElementById('resetAllBtn').addEventListener('click', async () => {
+  DAYS.forEach(d => { d.exercises.forEach((ex,i) => { state[d.id][i] = { setsDone: new Array(ex.sets).fill(false), weight:'', history:[] }; }); });
+  await saveState(); render(); showToast("Tout réinitialisé, y compris l'historique");
+});
+
+// --- Export / import manuel (filet de secours si le stockage est effacé) ---
+document.getElementById('exportBtn').addEventListener('click', async () => {
+  const payload = JSON.stringify({ savedAt: Date.now(), state: state });
+  try{
+    await navigator.clipboard.writeText(payload);
+    showToast('Sauvegarde copiée ! Colle-la dans tes notes');
+  }catch(e){
+    const area = document.getElementById('importArea');
+    area.style.display = 'block';
+    area.value = payload;
+    area.select();
+    showToast('Copie manuelle : sélectionne et copie le texte');
+  }
+});
+
+document.getElementById('importBtn').addEventListener('click', async () => {
+  const area = document.getElementById('importArea');
+  if(area.style.display === 'none' || !area.value.trim()){
+    area.style.display = 'block';
+    area.value = '';
+    area.focus();
+    showToast('Colle ta sauvegarde puis appuie à nouveau');
+    return;
+  }
+  try{
+    const parsed = JSON.parse(area.value.trim());
+    const restored = (parsed && parsed.state) ? parsed.state : parsed;
+    if(typeof restored !== 'object' || restored === null) throw new Error('format');
+    state = restored;
+    DAYS.forEach(d => {
+      if(!state[d.id]) state[d.id] = {};
+      d.exercises.forEach((ex,i) => {
+        if(!state[d.id][i]) state[d.id][i] = { setsDone: new Array(ex.sets).fill(false), weight: '', history: [] };
+      });
+    });
+    await saveState();
+    area.style.display = 'none';
+    render();
+    showToast('Sauvegarde restaurée ✓');
+  }catch(e){
+    showToast('Format invalide — vérifie le texte collé');
+  }
+});
+
+(async () => { await loadState(); render(); })();
+</script>
+</body>
+</html>
