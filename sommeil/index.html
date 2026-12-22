@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Marée sommeil</title>
-<meta name="claude:search" content="Marée est un journal et suivi de sommeil en français. On lance sa nuit ou on la note à la main, puis on lit son score, son profil de nuit dessiné comme une plongée, sa courbe d'énergie du jour et son heure de coucher. Décor marin nocturne vert pétrole. Autres noms : sleep tracker, réveil, carnet de nuits.">
+<meta name="claude:search" content="Marée est un journal et suivi de sommeil en français. On lance sa nuit ou on la note à la main, puis on lit son score, son profil de nuit dessiné comme une plongée, sa courbe d'énergie du jour et son heure de coucher. Un calendrier colore chaque nuit en vert ou en rouge, par mois ou par année. Interface sombre, presque noire. Autres noms : sleep tracker, réveil, carnet de nuits.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d4a4f">
+<meta name="theme-color" content="#0c0e0e">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marée">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
 <style>
-:root{color-scheme:dark;--sky:#0d4a4f;--bg:#062a2e;--mid:#0a3a3f;--line:#1c5a5e;--ink:#edf5ee;--soft:#a9cac4;--foam:#bfe8d8;--moon:#f5efd6;--buoy:#ff7d78}
+:root{color-scheme:dark;--sky:#0c0e0e;--bg:#0c0e0e;--mid:#151818;--line:#2a2f2e;--ink:#f0f3f0;--soft:#a5aeaa;--foam:#4fd191;--moon:#f5efd6;--buoy:#f2605b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -17,10 +17,10 @@ h1{font-size:34px}h2{font-size:24px}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;border-radius:22px;padding:8px 18px;background:var(--line);font-weight:600}
 button:disabled{opacity:.35;cursor:default}
-button.go{background:var(--buoy);color:#2b0a0c}
+button.go{background:var(--moon);color:#0c0e0e}
 button.text{background:none;color:var(--foam);padding-inline:8px;text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--moon);outline-offset:2px}
-input,select,textarea{font-size:16px;width:100%;min-height:46px;background:var(--bg);border:1px solid #3b7b7c;border-radius:10px;padding:8px 12px}
+input,select,textarea{font-size:16px;width:100%;min-height:46px;background:var(--bg);border:1px solid #565f5c;border-radius:10px;padding:8px 12px}
 label{display:block;font-weight:600;font-size:15px}label>*{margin-top:5px;font-weight:400}
 [hidden]{display:none!important}
 main{padding-bottom:100px}
@@ -29,7 +29,7 @@ main{padding-bottom:100px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.sp{justify-content:space-between}
 .two{display:grid;gap:28px}
 @media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}}
-nav{position:fixed;inset:auto 0 0;z-index:5;background:#041f22;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#060707;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 nav a{color:var(--soft);text-decoration:none;font-size:14px;font-weight:600;display:grid;justify-items:center;gap:3px;padding:10px 4px 9px}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -41,17 +41,17 @@ nav a[aria-current]{color:var(--moon)}
 .hero .big{font-size:88px;line-height:1;margin:2px 0 14px}
 .nav2{display:flex;gap:6px;align-items:center;margin-left:-10px}.nav2 button{width:44px;padding:0;background:none;font-size:26px;line-height:1}
 .nav2 b{font-weight:600}
-#sample{background:#041f22}#sample .in{padding-block:2px;flex-wrap:nowrap}#sample button{flex:none;font-size:14px}
+#sample{background:#060707}#sample .in{padding-block:2px;flex-wrap:nowrap}#sample button{flex:none;font-size:14px}
 .facts{display:grid;gap:14px}
 .fact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
-.track{grid-column:1/-1;height:10px;border-radius:5px;background:var(--bg);overflow:hidden}.track i{display:block;height:100%;background:var(--foam);border-radius:5px}
+.track{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--foam);border-radius:5px}
 .weak .track i{background:var(--buoy)}
 .split{display:flex;height:56px;border-radius:12px;overflow:hidden;margin:16px 0 10px;gap:2px}.split i{display:block}
 .split3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.split3 b{display:block;font-size:19px}
 blockquote{margin:12px 0 0;font:20px/1.4 "Young Serif",Georgia,serif}
 /* jour */
 .chart{display:block;width:100%;touch-action:pan-y}
-.chart text{paint-order:stroke;stroke:#0d4a4f;stroke-width:4px;stroke-linejoin:round}.chart text,.hero text{font:500 13px Figtree,sans-serif;fill:var(--ink)}
+.chart text{paint-order:stroke;stroke:#0c0e0e;stroke-width:4px;stroke-linejoin:round}.chart text,.hero text{font:500 13px Figtree,sans-serif;fill:var(--ink)}
 .plan{list-style:none;margin:18px 0 0;padding:0}
 .plan li+li{border-top:1px solid var(--line)}
 .plan label{display:grid;grid-template-columns:62px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:12px 0;cursor:pointer;font-weight:400}
@@ -61,10 +61,22 @@ blockquote{margin:12px 0 0;font:20px/1.4 "Young Serif",Georgia,serif}
 input[type=range]{accent-color:var(--buoy);padding:0;border:0;background:none}
 /* carnet */
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.kpi .big{font-size:clamp(25px,7vw,42px)}
-.seg button[aria-pressed=true]{background:var(--moon);color:#062a2e}
+.seg button[aria-pressed=true]{background:var(--moon);color:#0c0e0e}
 .list{margin-top:10px}.item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
 .item .open{display:contents}.item .s{font:26px "Young Serif",Georgia,serif}
 .item>button{padding:4px 12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}
+.cal>span{font-size:13px;text-align:center;color:var(--soft)}
+.cal button{aspect-ratio:1;min-height:0;width:100%;padding:0;border-radius:9px;background:var(--mid);color:var(--soft);display:grid;place-content:center;justify-items:center;line-height:1.15;font-weight:500;font-size:13px}
+.cal button b{font-size:clamp(14px,4.2vw,18px);font-weight:700}
+.cal button:disabled{opacity:1;background:none;box-shadow:inset 0 0 0 1px #1f2423;color:#737c78}
+.cal .today,.year .today{outline:2px solid var(--moon);outline-offset:1px}
+.q3{background:#4fd191!important;color:#06140d!important}.q2{background:#1f7a50!important;color:#fff!important}.q1{background:#8c2f2d!important;color:#fff!important}.q0{background:#f2605b!important;color:#1c0505!important}
+.year{display:grid;gap:4px}.year>div{display:grid;grid-template-columns:34px repeat(31,minmax(0,1fr));gap:2px;align-items:center;font-size:13px;color:var(--soft)}
+.year i{display:block;aspect-ratio:1;border-radius:22%;background:#1d2120}.year i.fut{background:none;box-shadow:inset 0 0 0 1px #1d2120}.year i[data-open]{cursor:pointer}
+@media(min-width:760px){.year>div{gap:4px}}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;font-size:14px;color:var(--soft)}.key span{display:flex;gap:7px;align-items:center}.key i{width:14px;height:14px;border-radius:4px}
+.calnav{display:flex;align-items:center;gap:4px;margin:18px 0 12px -10px}.calnav button{width:44px;padding:0;background:none;font-size:26px;line-height:1}.calnav h2{min-width:7.5em;text-align:center}
 /* dormir */
 .sleep{background:var(--sky);text-align:center;position:relative;overflow:hidden}
 .sleep .in{position:relative;padding-block:34px 150px}
@@ -73,11 +85,11 @@ input[type=range]{accent-color:var(--buoy);padding:0;border:0;background:none}
 .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0}.check input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:var(--foam)}.check span{margin:0}
 #live{position:fixed;inset:0;z-index:20;background:#020d0f;color:#8fa9a3;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}
 #live .big{font-size:clamp(84px,25vw,150px);color:#b9c9c0}
-#live button{background:#0d2a2d;color:#b9c9c0}#live.ring{background:var(--moon);color:#062a2e}#live.ring .big{color:#062a2e}#live.ring #up{background:var(--buoy);color:#2b0a0c}
+#live button{background:#0d2a2d;color:#b9c9c0}#live.ring{background:var(--moon);color:#0c0e0e}#live.ring .big{color:#0c0e0e}#live.ring #up{background:var(--buoy);color:#2b0a0c}
 dialog{width:min(460px,calc(100% - 24px));border:0;border-radius:22px;background:var(--mid);color:var(--ink);padding:24px;max-height:90%;overflow:auto}
 dialog::backdrop{background:#020d0fcc}
 dialog form{display:grid;gap:16px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:92px;background:var(--moon);color:#062a2e;border-radius:14px;padding:8px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 32px)}
+#toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:92px;background:var(--moon);color:#0c0e0e;border-radius:14px;padding:8px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 32px)}
 #toast button{background:none;color:inherit;text-decoration:underline;padding:4px}
 </style></head><body>
 <div id="sample"><div class="in row sp small"><span class="soft">Nuits d'exemple, en attendant la tienne</span><button class="text" id="clear">Les effacer</button></div></div>
@@ -101,7 +113,7 @@ dialog form{display:grid;gap:16px}.pair{display:grid;grid-template-columns:repea
 </section>
 
 <section id="v-dormir" hidden>
- <div class="sleep"><svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q50 20 100 40T200 40T300 40T400 40V130H0Z" fill="#0b4146"/><path d="M0 72Q50 54 100 72T200 72T300 72T400 72V130H0Z" fill="#083439"/><path d="M0 104Q50 88 100 104T200 104T300 104T400 104V130H0Z" fill="#062a2e"/></svg>
+ <div class="sleep"><svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q50 20 100 40T200 40T300 40T400 40V130H0Z" fill="#182120"/><path d="M0 72Q50 54 100 72T200 72T300 72T400 72V130H0Z" fill="#121918"/><path d="M0 104Q50 88 100 104T200 104T300 104T400 104V130H0Z" fill="#0c0e0e"/></svg>
   <div class="in"><h1>Au lit à</h1><div class="big" id="bed"></div><p class="soft" id="bedSub"></p>
   <div class="row" style="justify-content:center;margin-top:22px"><button class="go" id="start">Lancer ma nuit</button><button id="add">Noter une nuit</button></div></div></div>
  <div class="band"><div class="in two">
@@ -115,10 +127,14 @@ dialog form{display:grid;gap:16px}.pair{display:grid;grid-template-columns:repea
 </section>
 
 <section id="v-carnet" hidden>
- <div class="band" style="background:var(--sky)"><div class="in"><div class="row sp"><h1 id="cTitle"></h1><div class="row seg" id="seg"><button data-n="7">7 nuits</button><button data-n="28">28</button><button data-n="90">90</button></div></div>
+ <div class="band" style="background:var(--sky)"><div class="in"><div class="row sp"><h1 id="cTitle"></h1></div>
+  <div class="row" style="margin-top:16px"><div class="row seg" id="cv"><button data-v="mois">Mois</button><button data-v="annee">Année</button></div><select id="cm" aria-label="Couleur des cases" style="width:auto"><option value="duree">Durée</option><option value="score">Score</option></select></div>
+  <div class="calnav"><button id="cp" aria-label="Précédent">‹</button><h2 id="cn" aria-live="polite"></h2><button id="cs" aria-label="Suivant">›</button></div>
+  <div id="cal"></div><div class="key" id="key"></div></div></div>
+ <div class="band alt"><div class="in"><div class="row sp"><h2>Coucher et lever</h2><div class="row seg" id="seg"><button data-n="7">7 nuits</button><button data-n="28">28</button><button data-n="90">90</button></div></div>
   <div class="kpi" id="kpi"></div>
   <svg class="chart" id="cChart" height="290" role="img" aria-label="Heures de coucher et de lever de chaque nuit"></svg>
-  <p class="soft small">Chaque barre va du coucher au lever. En rouge, les nuits trop courtes. Touche une barre pour l'ouvrir.</p></div></div>
+  <p class="soft small">Chaque barre va du coucher au lever. En rouge, moins de <span id="lim"></span> de sommeil. Touche une barre pour l'ouvrir.</p></div></div>
  <div class="band"><div class="in"><div class="row sp"><h2>Toutes les nuits</h2><button id="add2">Noter une nuit</button></div><div class="list" id="list"></div>
   <h2 style="margin-top:36px">Sauvegarde</h2><p class="soft" style="margin:6px 0 12px">Tes nuits restent dans ce navigateur. Copie-les de temps en temps dans une note pour ne pas les perdre.</p>
   <div class="row"><button id="copy">Copier mes données</button><button id="rest">Restaurer</button></div></div></div>
@@ -150,14 +166,14 @@ const day=(d,o={weekday:'long',day:'numeric',month:'long'})=>new Date(d).toLocal
 const at=(date,time)=>new Date(date+'T'+time).getTime(),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
-/* Exemples : 34 nuits plausibles, toujours les mêmes */
+/* Exemples : 170 nuits plausibles, toujours les mêmes */
 function samples(){
   let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,out=[];r();
   const notes={0:"Un rêve de plage, les pieds dans l'eau froide.",2:'Café à 17 h, mauvaise idée.',5:'Séance de sport le matin, endormi très vite.',11:'Voisins bruyants.'};
-  for(let i=33;i>=0;i--){
+  for(let i=169;i>=0;i--){
     const d=new Date();d.setHours(7,Math.round(r()*25),0,0);d.setDate(d.getDate()-i);
-    const len=(i>18?6.3:7.2)+r()*1.5-(i%9==2?1.3:0),e=d.getTime(),n=Math.round(len*6),w=[...new Set(Array.from({length:Math.floor(r()*4)},()=>8+Math.floor(r()*(n-12))))];
-    const bins=Array.from({length:n},(_,k)=>w.includes(k)?1:clamp(.36+.3*Math.cos(k/9.5*2*Math.PI)+(k/n-.4)*.25+(r()-.5)*.12,.03,.68));
+    if(i%23==9)continue;const len=(i>110?5.7:i>50?6.4:i>18?6.7:7.2)+r()*1.5-(i%9==2?1.3:0),e=d.getTime(),n=Math.round(len*6),w=[...new Set(Array.from({length:Math.floor(r()*4)},()=>8+Math.floor(r()*(n-12))))];
+    const bins=Array.from({length:n},(_,k)=>w.includes(k)?1:clamp(.36+.3*Math.cos(k/9.5*2*Math.PI)+(k/n-.4)*.25+(r()-.5)*.12,.03,.68)).map(b=>+b.toFixed(2));
     out.push({id:'ex'+i,start:e-n*10*MIN,end:e,wakes:w.length,feel:len<6.5?2:3,note:notes[i]||'',bins,step:10,demo:true});
   }return out}
 
@@ -184,8 +200,8 @@ function nuit(){
   let i=a.findIndex(n=>n.id===sel);if(i<0)i=a.length-1;
   const n=a[i],s=score(n),fs=[['Durée',s.D,`${dur(slept(n))} sur ${dur(S.need*60)}`],['Régularité',s.R,s.first?'première nuit':s.dev<8?"à ton heure habituelle":`${dur(s.dev)} d'écart`],['Continuité',s.C,n.wakes?`${n.wakes} réveil${n.wakes>1?'s':''}`:'aucun réveil']];
   let prof='<h2>Pas de profil mesuré</h2><p class="soft" style="margin-top:8px">Cette nuit a été notée à la main, ou le téléphone n\'a pas assez écouté. La courbe en pointillé est une nuit type.</p>';
-  if(n.bins){const c=[n.bins.filter(b=>b<=.35).length,n.bins.filter(b=>b>.35&&b<=.7).length,n.bins.filter(b=>b>.7).length],t=['Très calme','Léger','Agité'],col=['var(--foam)','#4f9c98','var(--buoy)'];
-    prof=`<h2>${dur(c[0]*n.step)} de grand calme</h2><div class="split">${c.map((x,k)=>`<i style="flex:${x};background:${col[k]}"></i>`).join('')}</div><div class="split3">${c.map((x,k)=>`<div><span class="small" style="color:${col[k]=='#4f9c98'?'#86cbc5':col[k]}">${t[k]}</span><b>${dur(x*n.step)}</b></div>`).join('')}</div><p class="soft small" style="margin-top:12px">Estimé d'après le bruit et les mouvements. Ce ne sont pas des phases de sommeil médicales.</p>`}
+  if(n.bins){const c=[n.bins.filter(b=>b<=.35).length,n.bins.filter(b=>b>.35&&b<=.7).length,n.bins.filter(b=>b>.7).length],t=['Très calme','Léger','Agité'],col=['var(--foam)','#1f7a50','var(--buoy)'];
+    prof=`<h2>${dur(c[0]*n.step)} de grand calme</h2><div class="split">${c.map((x,k)=>`<i style="flex:${x};background:${col[k]}"></i>`).join('')}</div><div class="split3">${c.map((x,k)=>`<div><span class="small" style="color:${col[k]=='#1f7a50'?'#7fc9a3':col[k]}">${t[k]}</span><b>${dur(x*n.step)}</b></div>`).join('')}</div><p class="soft small" style="margin-top:12px">Estimé d'après le bruit et les mouvements. Ce ne sont pas des phases de sommeil médicales.</p>`}
   v.innerHTML=`<div class="hero"><svg id="dive" role="img" aria-label="Profil de la nuit, de ${hm(n.start)} à ${hm(n.end)}"></svg><div class="in">
   <div class="nav2"><button id="pv" aria-label="Nuit précédente" ${i?'':'disabled'}>‹</button><b>${day(n.end)}</b><button id="nx" aria-label="Nuit suivante" ${i<a.length-1?'':'disabled'}>›</button></div>
   <div class="big">${s.total}</div><h1 style="font-size:28px">${word(s.total)}</h1><p>${dur(slept(n))} de sommeil</p></div></div>
@@ -206,11 +222,11 @@ function dive(n){
   const mx=W-pad-Math.min(64,W*.14),stars=[[.55,84],[.6,150],[.93,196],[.48,190],[.8,30],[.45,112],[.97,56]];
   g.innerHTML=`<defs><clipPath id="mc"><circle cx="${mx}" cy="118" r="50"/></clipPath></defs>
   ${stars.map(s=>`<circle cx="${s[0]*W}" cy="${s[1]}" r="1.6" fill="#f5efd6"/>`).join('')}
-  <circle cx="${mx}" cy="118" r="50" fill="#f5efd6"/><g clip-path="url(#mc)" fill="#dcd8bd"><circle cx="${mx+22}" cy="138" r="50" opacity=".55"/><circle cx="${mx-18}" cy="100" r="9"/><circle cx="${mx+12}" cy="128" r="13"/><circle cx="${mx-8}" cy="142" r="5"/></g>
-  <path d="${wave(sea,5,0)}" fill="#0f666a"/><path d="M${mx-46} ${sea+13}h92M${mx-28} ${sea+24}h56M${mx-13} ${sea+35}h26" stroke="#f5efd6" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-  <path d="${wave(sea+72,6,2)}" fill="#0c5358"/><path d="${wave(sea+142,7,4)}" fill="#0a454a"/><path d="${wave(sea+214,6,1)}" fill="#0a3a3f"/>
+  <circle cx="${mx}" cy="118" r="50" fill="#f5efd6"/><g clip-path="url(#mc)" fill="#d5d1b6"><circle cx="${mx+22}" cy="138" r="50" opacity=".55"/><circle cx="${mx-18}" cy="100" r="9"/><circle cx="${mx+12}" cy="128" r="13"/><circle cx="${mx-8}" cy="142" r="5"/></g>
+  <path d="${wave(sea,5,0)}" fill="#1d2c2b"/><path d="M${mx-46} ${sea+13}h92M${mx-28} ${sea+24}h56M${mx-13} ${sea+35}h26" stroke="#f5efd6" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <path d="${wave(sea+72,6,2)}" fill="#182423"/><path d="${wave(sea+142,7,4)}" fill="#131c1b"/><path d="${wave(sea+214,6,1)}" fill="#0f1414"/>
   <path d="${smooth(pts)}" fill="none" stroke="#edf5ee" stroke-width="3.5" stroke-linecap="round" ${n.bins?'':'stroke-dasharray="2 9"'}/>
-  ${pts.slice(1,-1).filter(p=>p[1]===sea).map(p=>`<g transform="translate(${p[0]} ${sea})"><path d="M-8 1h16l-4 9h-8z" fill="#ff7d78"/><path d="M0 1v-13" stroke="#ff7d78" stroke-width="3"/><circle cy="-14" r="4" fill="#ff7d78"/></g>`).join('')}
+  ${pts.slice(1,-1).filter(p=>p[1]===sea).map(p=>`<g transform="translate(${p[0]} ${sea})"><path d="M-8 1h16l-4 9h-8z" fill="#f2605b"/><path d="M0 1v-13" stroke="#f2605b" stroke-width="3"/><circle cy="-14" r="4" fill="#f2605b"/></g>`).join('')}
   <text x="${pad}" y="512">${hm(n.start)}</text><text x="${W/2}" y="512" text-anchor="middle">${n.bins?'Plus bas, plus calme':'Courbe type, non mesurée'}</text><text x="${W-pad}" y="512" text-anchor="end">${hm(n.end)}</text>`}
 
 /* ---- Journée ---- */
@@ -229,9 +245,9 @@ function jour(){
   $('eSub').textContent=m.fresh?(m.debt>.25?`Il t'a manqué ${dur(m.debt*60)} cette nuit : la marée monte moins haut.`:'Nuit suffisante, la marée monte haut.'):`Pas de nuit notée ce matin, on part de ${S.wake}.`;
   if(W){const P=8,y=v=>232-v*190,x=h=>P+h/m.len*(W-2*P),pts=[];for(let h=0;h<=m.len+.01;h+=.25)pts.push([x(h).toFixed(1),y(m.f(h)).toFixed(1)]);
     const L='M'+pts.map(p=>p.join(' ')).join('L'),h=$('eT').value/100*m.len;
-    g.innerHTML=`<path d="${L}V246H${P}Z" fill="#0f7074"/><path d="${L}" fill="none" stroke="#bfe8d8" stroke-width="3"/>
+    g.innerHTML=`<path d="${L}V246H${P}Z" fill="#17382a"/><path d="${L}" fill="none" stroke="#4fd191" stroke-width="3"/>
     ${[0,.25,.5,.75,1].map((k,i)=>`<text x="${x(k*m.len)}" y="266" text-anchor="${i?i==4?'end':'middle':'start'}">${hm(T(k*m.len))}</text>`).join('')}
-    <path d="M${x(h)} ${y(m.f(h))}V246" stroke="#ff7d78" stroke-width="2"/><circle cx="${x(h)}" cy="${y(m.f(h))}" r="8" fill="#ff7d78" stroke="#062a2e" stroke-width="3"/><text x="${x(hi)}" y="${y(hv)-14}" text-anchor="middle">Pleine mer ${hm(T(hi))}</text><text x="${x(low)}" y="${y(lv)+28}" text-anchor="middle">Creux ${hm(T(low))}</text>`;
+    <path d="M${x(h)} ${y(m.f(h))}V246" stroke="#f2605b" stroke-width="2"/><circle cx="${x(h)}" cy="${y(m.f(h))}" r="8" fill="#f2605b" stroke="#0c0e0e" stroke-width="3"/><text x="${x(hi)}" y="${y(hv)-14}" text-anchor="middle">Pleine mer ${hm(T(hi))}</text><text x="${x(low)}" y="${y(lv)+28}" text-anchor="middle">Creux ${hm(T(low))}</text>`;
     $('eRead').textContent=`À ${hm(T(h))}, énergie ${m.f(h)>.72?'haute':m.f(h)>.48?'moyenne':'basse'}`}
   plan();$('setWake').value=S.wake;$('setNeed').value=S.need;$('needL').textContent=`Besoin de sommeil : ${dur(S.need*60)}`}
 function bedtime(){let w=at(iso(Date.now()),S.wake);const need=(S.need*60+15)*MIN;while(w-need<Date.now()-3*H)w=nextDay(w);return{w,b:w-need}}
@@ -245,22 +261,37 @@ function plan(){
   $('plan').onchange=e=>{const id=e.target.id.slice(3);S.done={[k]:e.target.checked?[...dn,id]:dn.filter(z=>z!==id)};save();plan();$(e.target.id)?.focus()}}
 
 /* ---- Carnet ---- */
-function carnet(){
+let cv='mois',cm='duree',cd=new Date(),more=30;cd.setDate(1);
+const short=n=>S.need*60-Math.round(slept(n));
+const level=n=>{const x=score(n).total,m=short(n);return cm==='score'?(x>=85?3:x>=70?2:x>=55?1:0):(m<=0?3:m<=45?2:m<=90?1:0)};
+function calendar(){
+  const map={};for(const n of S.nights){const k=iso(n.end);if(!map[k]||slept(n)>slept(map[k]))map[k]=n}
+  const now=new Date(),today=iso(now),Y=cd.getFullYear(),M=cd.getMonth(),yr=cv==='annee',key=(m,d)=>Y+'-'+p2(m+1)+'-'+p2(d),len=m=>new Date(Y,m+1,0).getDate();
+  const tip=n=>`${day(n.end)}, ${dur(slept(n))}, score ${score(n).total}`;
+  $('cn').textContent=yr?Y:cd.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  $('cs').disabled=yr?Y>=now.getFullYear():key(M,1)>=today.slice(0,8)+'01';
+  document.querySelectorAll('#cv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cv));
+  if(yr)$('cal').innerHTML=`<div class="year">${Array.from({length:12},(_,m)=>`<div><span>${new Date(Y,m,1).toLocaleDateString('fr-FR',{month:'short'}).slice(0,4)}</span>${Array.from({length:len(m)},(_,i)=>{const k=key(m,i+1),n=map[k];return`<i class="${n?'q'+level(n):k>today?'fut':''}${k===today?' today':''}"${n?` data-open="${esc(n.id)}" title="${esc(tip(n))}"`:''}></i>`}).join('')}</div>`).join('')}</div>`;
+  else $('cal').innerHTML=`<div class="cal">${['lun','mar','mer','jeu','ven','sam','dim'].map(d=>`<span>${d}</span>`).join('')}${Array.from({length:len(M)},(_,i)=>{const k=key(M,i+1),n=map[k],c=(n?'q'+level(n):'')+(k===today?' today':''),st=i?'':` style="grid-column:${(new Date(Y,M,1).getDay()+6)%7+1}"`,m=n&&Math.round(slept(n));
+    return n?`<button class="${c}"${st} data-open="${esc(n.id)}" aria-label="${esc(tip(n))}">${i+1}<b>${cm==='score'?score(n).total:Math.floor(m/60)+'h'+p2(m%60)}</b></button>`:`<button class="${c}"${st} ${k>today?'disabled':`data-new="${k}" aria-label="Noter la nuit du ${i+1}"`}>${i+1}</button>`}).join('')}</div>`;
+  $('key').innerHTML=(cm==='score'?['85 et plus','70 à 84','55 à 69','Moins de 55']:(g=>[`${dur(g)} et plus`,`${dur(g-45)} à ${dur(g-1)}`,`${dur(g-90)} à ${dur(g-46)}`,`Moins de ${dur(g-90)}`])(S.need*60)).map((t,i)=>`<span><i class="q${3-i}"></i>${t}</span>`).join('')}
+const shift=d=>{cv==='annee'?cd.setFullYear(cd.getFullYear()+d):cd.setMonth(cd.getMonth()+d);if(cd>new Date()){cd=new Date();cd.setDate(1)}calendar()};
+function carnet(){calendar();$('lim').textContent=dur(S.need*60-45);
   const all=sorted(),from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-range+1);
-  const a=all.filter(n=>n.end>=from.getTime()),good=n=>slept(n)>=S.need*60-45;
+  const a=all.filter(n=>n.end>=from.getTime()),good=n=>short(n)<=45;
   let st=0;for(let i=all.length-1;i>=0&&good(all[i])&&(i===all.length-1||Math.round((new Date(iso(all[i+1].end))-new Date(iso(all[i].end)))/864e5)<=1);i--)st++;
   const debt=a.slice(-7).reduce((x,n)=>x+S.need*60-slept(n),0);
-  $('cTitle').textContent=a.length?`${a.filter(good).length} nuit${a.filter(good).length>1?'s':''} assez longue${a.filter(good).length>1?'s':''} sur ${a.length}`:'Aucune nuit sur la période';
-  $('kpi').innerHTML=[[a.length?dur(avg(a.map(slept))):'–','en moyenne'],[a.length?dur(Math.max(0,debt)):'–','de retard sur 7 nuits'],[st,`bonne${st>1?'s':''} nuit${st>1?'s':''} d'affilée`]].map(k=>`<div><div class="big">${k[0]}</div><span class="soft small">${k[1]}</span></div>`).join('');
+  $('cTitle').textContent=st?`${st} nuit${st>1?'s':''} verte${st>1?'s':''} d'affilée`:'Ton calendrier de nuits';
+  $('kpi').innerHTML=[[a.length?dur(avg(a.map(slept))):'–','en moyenne'],[a.length?dur(Math.max(0,debt)):'–','de retard sur 7 nuits'],[a.length?`${a.filter(good).length}/${a.length}`:'–','nuits assez longues']].map(k=>`<div><div class="big">${k[0]}</div><span class="soft small">${k[1]}</span></div>`).join('');
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===range));
   const g=$('cChart'),W=g.clientWidth;
   if(W){const rel=t=>{const d=new Date(t);return(d.getHours()*60+d.getMinutes()+720)%1440},v=a.flatMap(n=>[rel(n.start),rel(n.start)+(n.end-n.start)/MIN]);
     const lo=Math.floor(Math.min(600,...v)/120)*120,hi=Math.ceil(Math.max(1200,...v)/120)*120,y=m=>14+(m-lo)/(hi-lo)*236,x0=44,cw=(W-x0)/range;let s='';
-    for(let m=lo;m<=hi;m+=120)s+=`<path d="M${x0} ${y(m)}H${W}" stroke="#1f6468"/><text x="0" y="${y(m)+4}">${p2((m/60+12)%24)} h</text>`;
+    for(let m=lo;m<=hi;m+=120)s+=`<path d="M${x0} ${y(m)}H${W}" stroke="#2a2f2e"/><text x="0" y="${y(m)+4}">${p2((m/60+12)%24)} h</text>`;
     for(const n of a){const i=Math.round((new Date(iso(n.end)+'T12:00')-from)/864e5-.5),t=rel(n.start),h=(n.end-n.start)/MIN,w=Math.min(26,cw*.68);
-      s+=`<g data-open="${esc(n.id)}" style="cursor:pointer"><rect x="${x0+i*cw}" y="0" width="${cw}" height="255" fill="transparent"/><rect x="${x0+i*cw+(cw-w)/2}" y="${y(t)}" width="${w}" height="${Math.max(3,y(t+h)-y(t))}" rx="${Math.min(7,w/2)}" fill="${good(n)?'#bfe8d8':'#ff7d78'}"/><title>${esc(day(n.end))}, ${dur(slept(n))}</title></g>`}
+      s+=`<g data-open="${esc(n.id)}" style="cursor:pointer"><rect x="${x0+i*cw}" y="0" width="${cw}" height="255" fill="transparent"/><rect x="${x0+i*cw+(cw-w)/2}" y="${y(t)}" width="${w}" height="${Math.max(3,y(t+h)-y(t))}" rx="${Math.min(7,w/2)}" fill="${good(n)?'#4fd191':'#f2605b'}"/><title>${esc(day(n.end))}, ${dur(slept(n))}</title></g>`}
     const o={day:'numeric',month:'short'};g.innerHTML=s+`<text x="${x0}" y="280">${day(from,o)}</text><text x="${W}" y="280" text-anchor="end">${day(Date.now(),o)}</text>`}
-  $('list').innerHTML=all.slice().reverse().map(n=>`<div class="item"><span class="s">${score(n).total}</span><div><b>${day(n.end,{weekday:'short',day:'numeric',month:'short'})}</b><br><span class="soft small">${hm(n.start)} à ${hm(n.end)}, ${dur(slept(n))}${n.note?'<br>'+esc(n.note):''}</span></div><div class="row"><button data-open="${esc(n.id)}">Voir</button><button class="text" data-del="${esc(n.id)}">Supprimer</button></div></div>`).join('')||'<p class="soft">Rien pour le moment.</p>'}
+  $('list').innerHTML=all.slice().reverse().slice(0,more).map(n=>`<div class="item"><span class="s">${score(n).total}</span><div><b>${day(n.end,{weekday:'short',day:'numeric',month:'short'})}</b><br><span class="soft small">${hm(n.start)} à ${hm(n.end)}, ${dur(slept(n))}${n.note?'<br>'+esc(n.note):''}</span></div><div class="row"><button data-open="${esc(n.id)}">Voir</button><button class="text" data-del="${esc(n.id)}">Supprimer</button></div></div>`).join('')||'<p class="soft">Rien pour le moment.</p>';if(all.length>more)$('list').insertAdjacentHTML('beforeend','<button data-more style="margin-top:12px">Voir plus de nuits</button>')}
 
 /* ---- Dormir ---- */
 function dormir(){const{w,b}=bedtime();$('bed').textContent=hm(b);$('bedSub').textContent=`Pour ${dur(S.need*60)} de sommeil et un lever à ${hm(w)}`;
@@ -318,7 +349,7 @@ $('up').onclick=()=>{const L=halt(),end=Date.now();if(end-L.start<20*MIN)return 
 
 /* Saisie */
 let ed=null;
-function edit(n){ed=n||null;const y=new Date();$('dT').textContent=n?'Ta nuit':'Noter une nuit';$('fD').max=iso(y);$('fD').value=iso(n?n.end:y);$('fS').value=n?hm(n.start):'23:15';$('fE').value=n?hm(n.end):S.wake;$('fW').value=n?n.wakes:0;$('fF').value=n?n.feel:3;$('fN').value=n?n.note:'';$('fErr').hidden=true;$('dlg').showModal()}
+function edit(n,date){ed=n||null;const y=new Date();$('dT').textContent=n?'Ta nuit':'Noter une nuit';$('fD').max=iso(y);$('fD').value=date||iso(n?n.end:y);$('fS').value=n?hm(n.start):'23:15';$('fE').value=n?hm(n.end):S.wake;$('fW').value=n?n.wakes:0;$('fF').value=n?n.feel:3;$('fN').value=n?n.note:'';$('fErr').hidden=true;$('dlg').showModal()}
 $('form').onsubmit=e=>{e.preventDefault();const err=t=>{$('fErr').textContent=t;$('fErr').hidden=false};
   let end=at($('fD').value,$('fE').value),start=at($('fD').value,$('fS').value);
   if(start>=end){const d=new Date(start);d.setDate(d.getDate()-1);start=d.getTime()}
@@ -336,10 +367,12 @@ $('rform').onsubmit=e=>{e.preventDefault();try{const d=JSON.parse($('rIn').value
   const ns=d.nights.map((n,i)=>{const s=+n.start,z=+n.end;if(!(z>s)||z-s>24*H)throw 0;const st=n.step===10?10:STEP;return{id:'r'+i+'-'+z,start:s,end:z,wakes:clamp(+n.wakes||0,0,20),feel:clamp(Math.round(+n.feel||3),1,4),note:String(n.note||'').slice(0,600),bins:Array.isArray(n.bins)&&n.bins.length?n.bins.slice(0,400).map(b=>clamp(+b||0)):null,step:st}});
   S.nights=ns;if(/^([01]\d|2[0-3]):[0-5]\d$/.test(d.wake))S.wake=d.wake;if(+d.need>=6&&+d.need<=10)S.need=+d.need;sel=null;save();$('rdlg').close();render();toast('Nuits restaurées.')}catch{$('rErr').textContent='Ces données ne sont pas lisibles. Colle le texte copié en entier.';$('rErr').hidden=false}};
 $('clear').onclick=()=>{const o=S.nights;S.nights=o.filter(n=>!n.demo);save();render();toast('Exemples effacés.',()=>{S.nights=o;save();render()})};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-del],[data-edit],[data-add]');if(!t)return;const d=t.dataset;
-  if('add'in d)edit();if(d.edit)edit(S.nights.find(n=>n.id===d.edit));if(d.open){sel=d.open;location.hash='nuit';render()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-del],[data-edit],[data-add],[data-new],[data-more]');if(!t)return;const d=t.dataset;
+  if('add'in d)edit();if(d.new)edit(null,d.new);if('more'in d){more+=60;carnet()}if(d.edit)edit(S.nights.find(n=>n.id===d.edit));if(d.open){sel=d.open;location.hash='nuit';render()}
   if(d.del){const o=S.nights;S.nights=o.filter(n=>n.id!==d.del);save();render();toast('Nuit supprimée.',()=>{S.nights=o;save();render()})}});
 $('seg').onclick=e=>{if(e.target.dataset.n){range=+e.target.dataset.n;carnet()}};
+$('cv').onclick=e=>{if(e.target.dataset.v){cv=e.target.dataset.v;calendar()}};$('cm').onchange=e=>{cm=e.target.value;calendar()};$('cp').onclick=()=>shift(-1);$('cs').onclick=()=>shift(1);
+addEventListener('claude:export',e=>e.detail.setRows('#list',sorted().slice().reverse().map(n=>({Nuit:day(n.end),Coucher:hm(n.start),Lever:hm(n.end),Sommeil:dur(slept(n)),Score:String(score(n).total),Note:n.note||''}))));
 $('eT').oninput=jour;$('setWake').onchange=e=>{if(e.target.value){S.wake=e.target.value;save();jour()}};$('setNeed').oninput=e=>{S.need=+e.target.value;save();jour()};
 $('oMic').onchange=e=>{S.mic=e.target.checked;save();dormir()};$('oAlarm').onchange=e=>{S.alarm=e.target.checked;save()};
 let tt;function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Annuler';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
