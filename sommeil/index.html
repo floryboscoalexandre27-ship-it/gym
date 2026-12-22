@@ -134,7 +134,7 @@ dialog form{display:grid;gap:16px}.pair{display:grid;grid-template-columns:repea
  <div class="band alt"><div class="in"><div class="row sp"><h2>Coucher et lever</h2><div class="row seg" id="seg"><button data-n="7">7 nuits</button><button data-n="28">28</button><button data-n="90">90</button></div></div>
   <div class="kpi" id="kpi"></div>
   <svg class="chart" id="cChart" height="290" role="img" aria-label="Heures de coucher et de lever de chaque nuit"></svg>
-  <p class="soft small">Chaque barre va du coucher au lever. En rouge, il manque plus de 45 minutes. Touche une barre pour l'ouvrir.</p></div></div>
+  <p class="soft small">Chaque barre va du coucher au lever. En rouge, moins de <span id="lim"></span> de sommeil. Touche une barre pour l'ouvrir.</p></div></div>
  <div class="band"><div class="in"><div class="row sp"><h2>Toutes les nuits</h2><button id="add2">Noter une nuit</button></div><div class="list" id="list"></div>
   <h2 style="margin-top:36px">Sauvegarde</h2><p class="soft" style="margin:6px 0 12px">Tes nuits restent dans ce navigateur. Copie-les de temps en temps dans une note pour ne pas les perdre.</p>
   <div class="row"><button id="copy">Copier mes données</button><button id="rest">Restaurer</button></div></div></div>
@@ -262,7 +262,7 @@ function plan(){
 
 /* ---- Carnet ---- */
 let cv='mois',cm='duree',cd=new Date(),more=30;cd.setDate(1);
-const short=n=>S.need*60-slept(n);
+const short=n=>S.need*60-Math.round(slept(n));
 const level=n=>{const x=score(n).total,m=short(n);return cm==='score'?(x>=85?3:x>=70?2:x>=55?1:0):(m<=0?3:m<=45?2:m<=90?1:0)};
 function calendar(){
   const map={};for(const n of S.nights){const k=iso(n.end);if(!map[k]||slept(n)>slept(map[k]))map[k]=n}
@@ -274,9 +274,9 @@ function calendar(){
   if(yr)$('cal').innerHTML=`<div class="year">${Array.from({length:12},(_,m)=>`<div><span>${new Date(Y,m,1).toLocaleDateString('fr-FR',{month:'short'}).slice(0,4)}</span>${Array.from({length:len(m)},(_,i)=>{const k=key(m,i+1),n=map[k];return`<i class="${n?'q'+level(n):k>today?'fut':''}${k===today?' today':''}"${n?` data-open="${esc(n.id)}" title="${esc(tip(n))}"`:''}></i>`}).join('')}</div>`).join('')}</div>`;
   else $('cal').innerHTML=`<div class="cal">${['lun','mar','mer','jeu','ven','sam','dim'].map(d=>`<span>${d}</span>`).join('')}${Array.from({length:len(M)},(_,i)=>{const k=key(M,i+1),n=map[k],c=(n?'q'+level(n):'')+(k===today?' today':''),st=i?'':` style="grid-column:${(new Date(Y,M,1).getDay()+6)%7+1}"`,m=n&&Math.round(slept(n));
     return n?`<button class="${c}"${st} data-open="${esc(n.id)}" aria-label="${esc(tip(n))}">${i+1}<b>${cm==='score'?score(n).total:Math.floor(m/60)+'h'+p2(m%60)}</b></button>`:`<button class="${c}"${st} ${k>today?'disabled':`data-new="${k}" aria-label="Noter la nuit du ${i+1}"`}>${i+1}</button>`}).join('')}</div>`;
-  $('key').innerHTML=(cm==='score'?['85 et plus','70 à 84','55 à 69','Moins de 55']:[`${dur(S.need*60)} ou plus`,"Jusqu'à 45 min de moins","Jusqu'à 1 h 30 de moins",'Encore moins']).map((t,i)=>`<span><i class="q${3-i}"></i>${t}</span>`).join('')}
+  $('key').innerHTML=(cm==='score'?['85 et plus','70 à 84','55 à 69','Moins de 55']:(g=>[`${dur(g)} et plus`,`${dur(g-45)} à ${dur(g-1)}`,`${dur(g-90)} à ${dur(g-46)}`,`Moins de ${dur(g-90)}`])(S.need*60)).map((t,i)=>`<span><i class="q${3-i}"></i>${t}</span>`).join('')}
 const shift=d=>{cv==='annee'?cd.setFullYear(cd.getFullYear()+d):cd.setMonth(cd.getMonth()+d);if(cd>new Date()){cd=new Date();cd.setDate(1)}calendar()};
-function carnet(){calendar();
+function carnet(){calendar();$('lim').textContent=dur(S.need*60-45);
   const all=sorted(),from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-range+1);
   const a=all.filter(n=>n.end>=from.getTime()),good=n=>short(n)<=45;
   let st=0;for(let i=all.length-1;i>=0&&good(all[i])&&(i===all.length-1||Math.round((new Date(iso(all[i+1].end))-new Date(iso(all[i].end)))/864e5)<=1);i--)st++;
